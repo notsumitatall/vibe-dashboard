@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <link rel="icon" type="image/svg+xml" href="icons/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Top Left Logo -->
+    <div class="branding">
+      <span class="branding-icon" style="display: flex; align-items: center">
+        <img
+          src="icons/logo.svg"
+          alt="Logo"
+          style="width: 28px; height: 28px; object-fit: contain"
+        />
+      </span>
+      <span class="branding-text">vibe</span>
+    </div>
+
+    <!-- Floating Settings Panel (Hidden by default) -->
+    <div class="settings-panel" id="settings-panel" style="display: none">
+      <div class="sp-header">
+        <div
+          class="sp-logo"
+          style="display: flex; align-items: center; gap: 6px"
+        >
+          <img
+            src="icons/logo.svg"
+            alt="Logo"
+            style="width: 18px; height: 18px; object-fit: contain"
+          />
+          vibe <span class="sp-version">v1.0.0</span>
+        </div>
+        <div class="sp-icons">
+          <!-- Dark/Light Mode Toggle -->
+          <button id="mode-toggle-btn" class="sp-icon-btn">🌙</button>
+
+          <!-- SVG Close Button -->
+          <button id="close-settings-btn" class="sp-icon-btn close-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sp-user">
+        <h3 id="greeting-text-panel">
+          Hello, <strong id="panel-name-display">Sumit</strong> 👋
+        </h3>
+        <p id="date-text-panel">Thursday, 12 June</p>
+
+        <!-- The Sleek Inline Name Editor -->
+        <div class="inline-edit-section">
+          <span class="inline-edit-label">Profile Name</span>
+          <div class="inline-input-row">
+            <input
+              type="text"
+              id="inline-name-input"
+              class="inline-input"
+              autocomplete="off"
+              placeholder="What should I call you?"
+            />
+            <button id="inline-name-save" class="minimal-toggle inline-btn">
+              Save
+            </button>
+          </div>
+        </div>
+
+        <!-- The Sleek Inline Location Editor -->
+        <div class="inline-edit-section">
+          <span class="inline-edit-label">Custom Location</span>
+          <div class="inline-input-row">
+            <input
+              type="text"
+              id="inline-location-input"
+              class="inline-input"
+              autocomplete="off"
+              placeholder="Search city..."
+            />
+            <button
+              id="inline-location-clear"
+              class="minimal-toggle inline-btn"
+              title="Clear to auto-detect"
+            >
+              Clear
+            </button>
+
+            <!-- Live Location Suggestions Box -->
+            <div
+              id="location-suggestions"
+              class="suggestions-dropdown"
+              style="display: none"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-theme-section">
+        <p>Themes</p>
+        <div class="theme-picker">
+          <div
+            class="theme-dot"
+            data-theme="green"
+            style="background: #8fa683"
+          ></div>
+          <div
+            class="theme-dot"
+            data-theme="cyan"
+            style="background: #a5d4d9"
+          ></div>
+          <div
+            class="theme-dot"
+            data-theme="purple"
+            style="background: #b5a8d9"
+          ></div>
+          <div
+            class="theme-dot"
+            data-theme="pink"
+            style="background: #deb1b9"
+          ></div>
+          <div
+            class="theme-dot"
+            data-theme="sand"
+            style="background: #e3d2b6"
+          ></div>
+          <div
+            class="theme-dot"
+            data-theme="gray"
+            style="background: #cccccc"
+          ></div>
+        </div>
+      </div>
+
+      <div class="sp-toggles">
+        <div class="toggle-row">
+          <span>Show Search Bar</span>
+          <div class="toggle-switch active"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Shortcuts</span>
+          <div class="toggle-switch active"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Quotes</span>
+          <div class="toggle-switch active"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Focus</span>
+          <div class="toggle-switch active"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Tasks</span>
+          <div class="toggle-switch active"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Weather</span>
+          <div class="toggle-switch active"></div>
+        </div>
+      </div>
+
+      <!-- Master Reset Button -->
+      <button class="sp-new-tab-btn" id="master-reset-btn">
+        <span style="line-height: 1">Reset All Settings</span>
+      </button>
+    </div>
+
+    <!-- Central Search Bar -->
+    <div class="search-wrapper">
+      <div class="search-bar">
+        <span class="search-icon">
+          <img
+            src="icons/search.svg"
+            alt="Search"
+            class="invert-on-dark search-icon-img-large"
+          />
+        </span>
+
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search Google..."
+          autocomplete="off"
+        />
+
+        <span
+          class="settings-icon"
+          id="engine-toggle-btn"
+          title="Change Search Engine"
+        >
+          <img
+            src="icons/dropdown-arrow.svg"
+            alt="Engines"
+            class="invert-on-dark search-icon-img"
+          />
+        </span>
+      </div>
+
+      <!-- Auto-Suggestions Dropdown -->
+      <div
+        id="search-suggestions"
+        class="suggestions-dropdown"
+        style="display: none"
+      ></div>
+
+      <!-- Seamless Engine Menu -->
+      <div id="engine-dropdown" class="engine-dropdown">
+        <div
+          class="engine-option active"
+          data-name="Google"
+          data-url="https://www.google.com/search?q="
+        >
+          <img src="icons/google.svg" alt="Google" class="engine-icon" /> Google
+        </div>
+        <div
+          class="engine-option"
+          data-name="DuckDuckGo"
+          data-url="https://duckduckgo.com/?q="
+        >
+          <img
+            src="icons/duckduckgo.svg"
+            alt="DuckDuckGo"
+            class="engine-icon"
+          />
+          DuckDuckGo
+        </div>
+        <div
+          class="engine-option"
+          data-name="Bing"
+          data-url="https://www.bing.com/search?q="
+        >
+          <img src="icons/bing.svg" alt="Bing" class="engine-icon" /> Bing
+        </div>
+        <div
+          class="engine-option"
+          data-name="YouTube"
+          data-url="https://www.youtube.com/results?search_query="
+        >
+          <img src="icons/youtube.svg" alt="YouTube" class="engine-icon" />
+          YouTube
+        </div>
+      </div>
+    </div>
+
+    <!-- Absolute Left Greeting -->
+    <section class="greeting-section">
+      <h1 id="greeting-text">
+        Good morning,<br /><span class="highlight">Sumit</span> 🍃
+      </h1>
+      <p id="date-text">Thursday, 12 June</p>
+      <p id="weather-text">☁️ 28°C Partly cloudy</p>
+    </section>
+
+    <!-- Absolute Bottom-Center Quick Links -->
+    <div class="quick-links">
+      <a href="https://google.com" class="link-item">
+        <div class="icon-box">
+          <img src="icons/google.svg" alt="Google" class="link-img" />
+        </div>
+        <span>Google</span>
+      </a>
+      <a href="https://youtube.com" class="link-item">
+        <div class="icon-box">
+          <img src="icons/youtube.svg" alt="YouTube" class="link-img" />
+        </div>
+        <span>YouTube</span>
+      </a>
+      <a href="https://github.com" class="link-item">
+        <div class="icon-box">
+          <img
+            src="icons/github.svg"
+            alt="GitHub"
+            class="invert-on-dark link-img"
+          />
+        </div>
+        <span>GitHub</span>
+      </a>
+      <a href="https://notion.com" class="link-item">
+        <div class="icon-box">
+          <img
+            src="icons/notion.svg"
+            alt="Notion"
+            class="invert-on-dark link-img"
+          />
+        </div>
+        <span>Notion</span>
+      </a>
+      <a href="https://gmail.com" class="link-item">
+        <div class="icon-box">
+          <img src="icons/gmail.svg" alt="Gmail" class="link-img" />
+        </div>
+        <span>Gmail</span>
+      </a>
+
+      <!-- Add New Link Placeholder -->
+      <button class="link-item add-link">
+        <div class="icon-box add-icon-box">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </div>
+        <span class="add-link-text">Add</span>
+      </button>
+    </div>
+
+    <!-- Absolute Bottom Widgets Grid -->
+    <section class="widgets-container">
+      <div class="widget focus-widget">
+        <div class="widget-header">
+          <span>🌿 Focus</span>
+          <span class="widget-icon" id="timer-settings" style="cursor: pointer"
+            >⚙️</span
+          >
+        </div>
+        <p class="widget-sub">Stay consistent, make progress.</p>
+        <div class="focus-content">
+          <div class="timer-left">
+            <div class="timer-display" id="timer-display">25:00</div>
+            <div id="timer-edit-container" style="display: none">
+              <input
+                type="number"
+                id="timer-min-input"
+                class="timer-inline-input"
+                placeholder="00"
+                min="0"
+                max="60"
+              />
+              <span class="timer-display" style="margin: 0 5px">:</span>
+              <input
+                type="number"
+                id="timer-sec-input"
+                class="timer-inline-input"
+                placeholder="00"
+                min="0"
+                max="59"
+              />
+            </div>
+            <div class="timer-controls">
+              <button class="start-btn" id="start-btn">▷ Start</button>
+              <button class="reset-btn minimal-reset" id="reset-btn">↺</button>
+            </div>
+          </div>
+          <div class="focus-graphic"></div>
+        </div>
+      </div>
+
+      <div class="widget quote-widget">
+        <div class="quote-icon">“</div>
+
+        <div id="quote-text" class="quote-text">
+          Small progress every day adds up to big results.
+        </div>
+        <div id="quote-author" class="quote-author">— Unknown</div>
+        <button id="quote-mode-toggle" class="minimal-toggle">RANDOM</button>
+      </div>
+
+      <div class="widget todo-widget">
+        <div class="widget-header"><span>📋 Today</span></div>
+        <ul class="task-list" id="task-list"></ul>
+        <div class="add-task-container">
+          <button id="add-task-btn" class="add-task-btn">+ Add task</button>
+          <input
+            type="text"
+            id="new-task-input"
+            placeholder="Type and press Enter..."
+            style="display: none"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Corner Footers -->
+    <div class="footer-left">
+      <div class="footer-icon" id="zen-mode-btn" title="Toggle Zen Mode">△</div>
+      <div class="footer-icon" id="apps-toggle-btn" title="Toggle Shortcuts">
+        ⊞
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-text">
+        Nature does not hurry,<br />yet everything is accomplished.
+      </div>
+      <div class="footer-logo" id="settings-btn" title="Toggle Settings">
+        🌿
+      </div>
+    </div>
+
+    <!-- Dashboard Logic Modules -->
+    <script src="script/theme.js"></script>
+    <script src="script/quotes.js"></script>
+    <script src="script/greeting.js"></script>
+    <script src="script/search.js"></script>
+    <script src="script/weather.js"></script>
+    <script src="script/todo.js"></script>
+    <script src="script/timer.js"></script>
+    <script src="script/settings.js"></script>
+  </body>
+</html>
