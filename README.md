@@ -1,6 +1,6 @@
 # Vibe Dashboard 🍃
 
-A clean, customizable Chrome New Tab dashboard designed for focus and aesthetics.
+A clean, customizable Vibe Coder New Tab dashboard designed for focus and aesthetics.
 
 ## Features
 
