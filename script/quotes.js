@@ -4,32 +4,35 @@ const quotesContainer = document.getElementById("quote-text");
 const authorContainer = document.getElementById("quote-author");
 const quoteModeToggle = document.getElementById("quote-mode-toggle");
 
-const API_URL =
-  "https://prem-k-r.github.io/multilingual-quotes-api/minified/en.json";
+// 1. Swap to a highly reliable public API
+const API_URL = "https://dummyjson.com/quotes?limit=100";
 const CACHE_EXPIRATION = 7 * 24 * 60 * 60 * 1000; // 7 days
-const MAX_QUOTE_LENGTH = 85; // Lowered to strictly fit the UI box
+const MAX_QUOTE_LENGTH = 85;
 const FALLBACK_QUOTE = {
   quote: "Debug the mind before you debug the code.",
   author: "The Vibe Coder",
 };
 
-// 1. Fetch from GitHub API and Cache it
+// 2. Fetch and Cache
 async function fetchAndCacheQuotes() {
   try {
     const response = await fetch(API_URL);
     if (!response.ok) throw new Error("API failed to respond");
-    const quotes = await response.json();
+
+    // DummyJSON returns an object with a 'quotes' array inside it
+    const data = await response.json();
+    const quotes = data.quotes;
 
     // Save to local storage so it loads instantly next time
     localStorage.setItem("vibe_quotes_cache", JSON.stringify(quotes));
     localStorage.setItem("vibe_quotes_timestamp", new Date().toISOString());
+
     return quotes;
   } catch (error) {
-    console.warn("API Fetch failed, using fallback:", error);
+    //console.warn("API Fetch failed, using fallback:", error);
     return null;
   }
 }
-
 // 2. Display Logic
 function displayQuote(quotesList) {
   if (!quotesContainer || !authorContainer) return;

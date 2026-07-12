@@ -198,3 +198,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* --- Google Apps Launcher Logic --- */
+const waffleBtn = document.getElementById("waffle-btn");
+const appsDropdown = document.getElementById("apps-grid-dropdown");
+
+// Toggle the menu on click
+waffleBtn.addEventListener("click", (e) => {
+  e.stopPropagation(); // Prevents the click from instantly closing the menu
+  appsDropdown.classList.toggle("show");
+});
+
+// Close the menu if the user clicks anywhere outside of it
+document.addEventListener("click", (e) => {
+  if (!appsDropdown.contains(e.target) && e.target !== waffleBtn) {
+    appsDropdown.classList.remove("show");
+  }
+});

@@ -2,15 +2,14 @@
   "manifest_version": 3,
   "name": "Vibe Dashboard",
   "version": "1.0.0",
-  "license": "MIT",
   "icons": {
     "128": "icons/icon-128.png"
   },
   "description": "A Simple Vibe Coder New Tab",
   "permissions": ["storage", "tabs"],
   "host_permissions": [
+    "https://dummyjson.com/*",
     "https://prem-k-r.github.io/*",
-    "https://suggestqueries.google.com/*",
     "https://get.geojs.io/",
     "https://api.open-meteo.com/",
     "https://geocoding-api.open-meteo.com/",

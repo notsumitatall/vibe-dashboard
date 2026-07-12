@@ -44,6 +44,162 @@ body {
   color: #557054;
 }
 
+/* Google Apps Launcher */
+.google-apps-wrapper {
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  z-index: 90;
+}
+
+.waffle-btn {
+  background: transparent;
+  border: none;
+  color: #a0aab2;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.waffle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #2d372c;
+}
+
+/* --- Google Native Dark Mode Dropdown --- */
+.apps-grid-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  background: #202124; /* Official Google Dark Background */
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.25s ease-out;
+  overflow: hidden; /* Keeps the rounded corners intact */
+}
+
+.apps-grid-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Header */
+.apps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 8px;
+  color: #e8eaed;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: Arial, sans-serif; /* Google uses standard sans-serif here */
+}
+
+.apps-edit-btn {
+  background: #3c4043;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  color: #9aa0a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.apps-edit-btn:hover {
+  background: #4a4d51;
+}
+
+/* The Scrollable Grid */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 8px 12px;
+  max-height: 340px; /* Forces the scrollbar to appear if you add too many apps */
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar to match Google */
+.apps-grid::-webkit-scrollbar {
+  width: 8px;
+}
+.apps-grid::-webkit-scrollbar-thumb {
+  background: #5f6368;
+  border-radius: 4px;
+}
+.apps-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* App Items */
+.app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #e8eaed;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.app-item:hover {
+  background: #303134; /* The exact grey hover box from your Gmail screenshot */
+}
+
+.app-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+/* Footer Button */
+.apps-footer {
+  padding: 12px 16px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.apps-more-btn {
+  background: transparent;
+  border: 1px solid #5f6368;
+  color: #8ab4f8; /* Google's dark mode link blue */
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.apps-more-btn:hover {
+  background: rgba(138, 180, 248, 0.04);
+}
+
 .search-wrapper {
   position: absolute;
   top: clamp(1.5rem, 3vh, 3.5rem);
@@ -83,8 +239,11 @@ body {
   bottom: clamp(20px, 4vh, 40px);
   left: 50%;
   transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: 2.2fr 1fr 1fr;
+
+  /* Changed from grid to flex so items center dynamically */
+  display: flex;
+  justify-content: center;
+
   gap: 1.5rem;
   width: 90%;
   max-width: 1300px;
@@ -487,7 +646,17 @@ body {
   overflow: hidden;
   transition: opacity 0.4s ease;
   height: 100%;
+
+  /* Added these to prevent squishing/stretching */
+  flex: 1;
+  max-width: 320px;
 }
+/* This specific rule ensures the Focus Timer stays wider than the others */
+.focus-widget {
+  flex: 2.2;
+  max-width: 600px;
+}
+
 .widget-header {
   display: flex;
   justify-content: space-between;
@@ -822,7 +991,11 @@ body {
     bottom: 0;
     left: 0;
     transform: none;
-    grid-template-columns: 1fr;
+
+    /* Fixed for mobile stacking */
+    flex-direction: column;
+    align-items: center;
+
     height: auto;
     gap: 1.5rem;
   }
